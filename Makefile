@@ -81,15 +81,14 @@ test: all
 		echo "Expanded PDF still contains externalized internal links"; \
 		exit 1; \
 	fi
-	grep -a '/Dest\[' test/links.pdf
-	grep -a '/Dest\[7 0 R/FitR' test/links.pdf
+	python3 -I test/pdf-link-pages.py test/links.pdf | grep -Fxq 3
 	libreoffice -env:UserInstallation=$(TEST_USER_INSTALLATION) --headless --convert-to pdf --outdir test test/links-expanded.odp
 	test -f test/links-expanded.pdf
 	@if grep -aE '/URI\(#|/GoToR' test/links-expanded.pdf; then \
 		echo "Re-exported expanded PDF still contains externalized internal links"; \
 		exit 1; \
 	fi
-	grep -a '/Dest\[17 0 R/FitR' test/links-expanded.pdf
+	python3 -I test/pdf-link-pages.py test/links-expanded.pdf | grep -Fxq 3
 
 clean:
 	rm -f extension/ExpandAnimations/ExpandAnimations.xba
